@@ -13,8 +13,8 @@ Przygotowanie przed zajęciami: [PRZED_WARSZTATEM.md](PRZED_WARSZTATEM.md).
 Na końcu masz **workflow, który blokuje regresję na gałęzi `main`**:
 pull request z błędem dostaje czerwony status i nie da się go scalić, dopóki testy nie przejdą.
 
-**Wynik do pokazania prowadzącemu:** link do scalonego pull requesta, w którym widać
-najpierw czerwony, a potem zielony status CI.
+**Wynik do pokazania prowadzącemu:** linki do dwóch scalonych pull requestów (Zadanie 3 i 4),
+w których widać najpierw czerwony, a potem zielony status CI.
 
 ## Reguły domeny
 
@@ -29,7 +29,7 @@ Przykład: ocena 5 za 6 ECTS i ocena 3 za 2 ECTS daje (30 + 6) / 8 = **4.5**.
 
 ---
 
-## Zadanie 1 (min. 0–12): dopisz job `frontend`
+## Zadanie 1 (min. 0–10): dopisz job `frontend`
 
 1. Otwórz `.github/workflows/ci.yml` w swoim repozytorium (lokalnie albo przyciskiem ✏️ na GitHubie).
 2. Pod komentarzem `ZADANIE 1` dopisz job `frontend`, wzorując się na jobie `backend`. Job ma:
@@ -43,7 +43,7 @@ Przykład: ocena 5 za 6 ECTS i ocena 3 za 2 ECTS daje (30 + 6) / 8 = **4.5**.
 > Czerwony krzyżyk albo błąd „Invalid workflow file”? Najczęściej to wcięcia w YAML.
 > Używaj spacji, a `frontend:` ma mieć to samo wcięcie co `backend:`.
 
-## Zadanie 2 (min. 12–17): bramka jakości na `main`
+## Zadanie 2 (min. 10–14): bramka jakości na `main`
 
 Teraz sprawisz, że kodu bez zielonego CI nie da się scalić do `main`.
 
@@ -60,7 +60,7 @@ Teraz sprawisz, że kodu bez zielonego CI nie da się scalić do `main`.
 > Checki `backend` i `frontend` pojawiają się na liście dopiero wtedy, gdy wykonały się choć raz.
 > Dlatego najpierw robimy Zadanie 1.
 
-## Zadanie 3 (min. 17–30): celowy błąd, czerwony PR i naprawa
+## Zadanie 3 (min. 14–26): celowy błąd, czerwony PR i naprawa
 
 Wcielasz się w kolegę z zespołu, który „upraszcza” kod i przy okazji wprowadza regresję.
 
@@ -95,7 +95,27 @@ cd backend && pytest          # przy aktywnym .venv
 cd frontend && npm test
 ```
 
-## Zadania dodatkowe (min. 30–38)
+## Zadanie 4 (min. 26–35): druga bramka, czyli linter
+
+Testy sprawdzają, czy kod liczy dobrze. Linter sprawdza, czy kod jest czysty: nieużywane importy,
+martwe zmienne, literówki w nazwach. Dodasz [Ruff](https://docs.astral.sh/ruff/) do joba `backend`.
+
+1. `main` jest już chroniony, więc pracujesz na gałęzi. Utwórz gałąź `ci/ruff`:
+   lokalnie `git switch -c ci/ruff` albo w przeglądarce, wybierając nową gałąź przy commicie.
+2. W `.github/workflows/ci.yml`, w jobie `backend`, **przed** krokiem `Run tests` dodaj krok:
+   ```yaml
+         - name: Lint
+           run: ruff check .
+   ```
+   Ruff jest już w `backend/requirements.txt`.
+3. Otwórz PR z `ci/ruff` do `main`. Job `backend` jest czerwony ❌, choć testy przechodzą.
+4. W logu kroku `Lint` znajdziesz **2 błędy** w `backend/app/main.py`. Napraw je na tej samej gałęzi.
+   Lokalnie możesz sprawdzić to samo: `ruff check .` w katalogu `backend`.
+5. Zielone ✅, więc merge.
+
+> Lint idzie przed testami, bo jest szybszy. To zasada *fail fast*: najtańsza bramka odpala się pierwsza.
+
+## Zadania dodatkowe (min. 35–38)
 
 1. **Błąd na froncie.** Na nowej gałęzi `bug/format` dopisz `6` do `ALLOWED_GRADES` w
    `frontend/src/validation.ts` i otwórz PR. Który job jest czerwony i dlaczego? Zamknij PR bez scalania.

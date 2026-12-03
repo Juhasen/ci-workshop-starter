@@ -1,3 +1,5 @@
+import os
+
 from fastapi import FastAPI
 from pydantic import BaseModel, Field, field_validator
 
@@ -28,5 +30,6 @@ class AverageResponse(BaseModel):
 
 @app.post("/api/average")
 def average(request: AverageRequest) -> AverageResponse:
+    count = len(request.courses)
     pairs = [(course.grade, course.ects) for course in request.courses]
     return AverageResponse(average=weighted_average(pairs))
