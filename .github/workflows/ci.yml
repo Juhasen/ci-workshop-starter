@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run tests
+        run: pytest
+
+  # ZADANIE 1: dopisz tutaj job "frontend", wzorując się na jobie "backend".
+  # Job ma:
+  #   - działać na ubuntu-latest, z katalogiem roboczym "frontend",
+  #   - pobrać kod (actions/checkout@v7),
+  #   - zainstalować Node 24 (actions/setup-node@v7, parametr node-version),
+  #   - uruchomić kolejno: npm ci, npm run typecheck, npm test.
+  # Uwaga: wcięcia w YAML to spacje, nie tabulatory.
