@@ -121,9 +121,7 @@ martwe zmienne, literówki w nazwach. Dodasz [Ruff](https://docs.astral.sh/ruff/
    `frontend/src/validation.ts` i otwórz PR. Który job jest czerwony i dlaczego? Zamknij PR bez scalania.
 2. **Cache zależności.** Do kroku `actions/setup-node@v7` dodaj `cache: npm` i
    `cache-dependency-path: frontend/package-lock.json`. Porównaj czas kroku `npm ci` w dwóch kolejnych uruchomieniach.
-3. **Macierz wersji.** Uruchom job `backend` na Pythonie 3.10, 3.12 i 3.13 (`strategy.matrix`).
-   Uwaga: zmienią się nazwy checków, np. `backend (3.12)`. Co trzeba wtedy poprawić w rulesecie?
-4. **Badge.** Dodaj na górze tego README odznakę statusu workflow
+3. **Badge.** Dodaj na górze tego README odznakę statusu workflow
    (zakładka Actions → workflow `CI` → `…` → **Create status badge**).
 
 ## Uruchomienie aplikacji (opcjonalnie)
